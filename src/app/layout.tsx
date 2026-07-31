@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -32,6 +33,19 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`${geist.className} bg-background text-foreground antialiased`}>
         {children}
+  <Toaster
+    position="top-right"
+    reverseOrder={false}
+    toastOptions={{
+      duration: 3000,
+      style: {
+        background: "#111827",
+        color: "#fff",
+        border: "1px solid #3b82f6",
+      },
+    }}
+  />
+
       </body>
     </html>
   );
